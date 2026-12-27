@@ -1,6 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 const PIP_CMD = 'pip install loop-sarvesh';
+const CURL_CMD = 'curl -fsSL https://raw.githubusercontent.com/sarveshsinghthakur/loop-sarvesh/main/install.sh | bash';
+const IEX_CMD = 'irm https://raw.githubusercontent.com/sarveshsinghthakur/loop-sarvesh/main/install.ps1 | iex';
+const DOWNLOAD_URL = 'https://github.com/sarveshsinghthakur/loop-sarvesh';
 const DRUK = { fontFamily: "'Arial Black', 'Segoe UI', system-ui, sans-serif", fontWeight: 900 };
 const ICONS = { brain: '🧠', robot: '🤖', eye: '👀', 'memory brain circuit': '🧠', 'infinity loop arrow': '♾️', 'infinity loop': '♾️', 'robot network nodes': '🤖', 'wrench tools': '🛠️', 'shield security': '🛡️', 'eye dashboard analytics': '📊' };
 function Icon3d({ query, size = 26 }) {
@@ -88,6 +91,7 @@ export default function App() {
             <button type="button" onClick={() => scrollToId('features')}>Features</button>
             <button type="button" onClick={() => scrollToId('how')}>How it works</button>
             <button type="button" onClick={() => scrollToId('install')}>Install</button>
+            <button type="button" onClick={() => scrollToId('download')}>Download</button>
             <button type="button" onClick={() => scrollToId('faq')}>FAQ</button>
           </nav>
           <button type="button" className="loop-nav-cta" onClick={() => scrollToId('install')}>Get started</button>
@@ -173,6 +177,26 @@ export default function App() {
               <pre className="loop-term-body" aria-label="Example terminal output">{tab === 'key' ? `${activeProvider.env}=${masked}\n\n# then, on your machine:\n$ loop` : terminalLines[tab].join('\n')}</pre>
               {tab === 'key' && (<div className="loop-term-foot"><code>{`.env → ${activeProvider.env}=your_key_here`}</code><CopyBtn id="env-copy" text={envSnippet} label="Copy .env snippet" /></div>)}
               {tab !== 'key' && <div className="loop-term-foot"><span className="loop-blink" /> ready — your first loop is one command away</div>}
+            </div>
+          </div>
+        </section>
+
+        <section className="loop-section loop-reveal" id="download">
+          <div className="loop-section-head"><h2>Download LOOP in one line.<br />Linux, macOS or Windows.</h2><p>No pip needed — the installers set up Python dependencies for you. Or use pip if you prefer.</p></div>
+          <div className="loop-install-grid">
+            <div className="loop-steps-card">
+              <ol className="loop-steps">
+                <li><b>Linux / macOS</b><div className="loop-code"><code>{CURL_CMD}</code><CopyBtn id="curl" text={CURL_CMD} label="Copy" /></div></li>
+                <li><b>Windows (PowerShell)</b><div className="loop-code"><code>{IEX_CMD}</code><CopyBtn id="iex" text={IEX_CMD} label="Copy" /></div></li>
+                <li><b>Windows (Command Prompt)</b><div className="loop-code"><code>powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/sarveshsinghthakur/loop-sarvesh/main/install.ps1 | iex"</code><CopyBtn id="cmd" text='powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/sarveshsinghthakur/loop-sarvesh/main/install.ps1 | iex"' label="Copy" /></div></li>
+                <li><b>Or via pip</b><div className="loop-code"><code>{PIP_CMD}</code><CopyBtn id="dl-pip" text={PIP_CMD} label="Copy" /></div></li>
+              </ol>
+              <p className="loop-key-note">Website: <a href="https://loop-agentic-ai.vercel.app/" target="_blank" rel="noreferrer">https://loop-agentic-ai.vercel.app/</a> · GitHub: <a href={DOWNLOAD_URL} target="_blank" rel="noreferrer">{DOWNLOAD_URL}</a></p>
+            </div>
+            <div className="loop-term-card">
+              <div className="loop-term-head"><span /><span /><span /><b>install — loop</b></div>
+              <pre className="loop-term-body" aria-label="Install terminal output">{`$ ${CURL_CMD}\n... installing loop-sarvesh ...\n$ loop --gui\nLoop web interface is starting…\nOpen the local address printed above in your browser ↗`}</pre>
+              <div className="loop-term-foot"><span className="loop-blink" /> ready — your first loop is one command away</div>
             </div>
           </div>
         </section>
