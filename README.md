@@ -7,6 +7,7 @@ The official website and download page for **LOOP**, an autonomous AI agent plat
 **Live site:** https://loop-agentic-ai.vercel.app
 **GitHub (installer):** https://github.com/sarveshsinghthakur/loop-sarvesh
 **PyPI:** https://pypi.org/project/loop-sarvesh/
+**Live GUI preview:** https://loop-gui.netlify.app (the screen only; run `loop --gui` for a working app)
 
 ## What is new in 1.0.3
 
