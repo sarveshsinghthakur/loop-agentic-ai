@@ -8,6 +8,23 @@ The official website and download page for **LOOP**, an autonomous AI agent plat
 **GitHub (installer):** https://github.com/sarveshsinghthakur/loop-sarvesh
 **PyPI:** https://pypi.org/project/loop-sarvesh/
 
+## What is new in 1.0.3
+
+- The chat now shows AI messages on the left and your messages on the right.
+- Each chat message has copy, regenerate, edit, delete and branch actions.
+- A model picker in the chat top bar changes the model without leaving the chat.
+- New API routes to branch a chat into a new chat and to trim a chat.
+- A fresh install has no AI provider, no connector and no API key. You add your
+  own keys on this computer. They stay in your local encrypted vault.
+
+```bash
+pip install loop-sarvesh==1.0.3
+```
+
+The GUI source is in the
+[loop-sarvesh repository](https://github.com/sarveshsinghthakur/loop-sarvesh/tree/main/frontend).
+Run `loop --gui` to start it on your own machine at http://127.0.0.1:8765.
+
 ---
 
 ## Download and install the LOOP agent
